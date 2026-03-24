@@ -2,7 +2,10 @@ import torch
 import torch.nn as nn
 from torch.nn.common_types import _size_2_t
 import torch.utils.checkpoint as checkpoint
-from timm.models.layers import DropPath, to_2tuple, trunc_normal_
+try:
+    from timm.layers import DropPath, to_2tuple, trunc_normal_
+except ImportError:
+    from timm.models.layers import DropPath, to_2tuple, trunc_normal_
 
 import math
 import torch

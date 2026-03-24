@@ -14,7 +14,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.utils.checkpoint as checkpoint
 import math
-from timm.models.layers import DropPath, trunc_normal_
+try:
+    from timm.layers import DropPath, trunc_normal_
+except ImportError:
+    from timm.models.layers import DropPath, trunc_normal_
 from typing import List
 from mmengine.runner.checkpoint import load_state_dict
 from mmengine.runner.checkpoint import load_checkpoint
@@ -588,7 +591,7 @@ class dformerv2(nn.Module):
         if isinstance(pretrained, str):
             self.apply(_init_weights)
             # logger = get_root_logger()
-            _state_dict = torch.load(pretrained)
+            _state_dict = torch.load(pretrained, weights_only=False)
             if "model" in _state_dict.keys():
                 _state_dict = _state_dict["model"]
             if "state_dict" in _state_dict.keys():
